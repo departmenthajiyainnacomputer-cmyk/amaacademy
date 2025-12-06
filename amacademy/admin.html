@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ADMIN PANEL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-green-400 min-h-screen p-10 font-mono">
+<h1 class="text-6xl text-center mb-10">ADMIN PANEL</h1>
+
+<div class="max-w-4xl mx-auto border-4 border-green-500 rounded-2xl p-8">
+  <h2 class="text-4xl mb-6">ALL USERS (<span id="count">0</span>)</h2>
+  <table class="w-full border border-green-500">
+    <thead class="bg-green-900"><tr><th>#</th><th>EMAIL</th><th>DATE</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+</div>
+
+<script>
+if (localStorage.getItem("loggedInUser") !== "admin@amatradingacademy.com") {
+  alert("Access denied"); window.close();
+}
+
+let db = JSON.parse(localStorage.getItem("db") || '{"users":{}}');
+let users = Object.keys(db.users).map(email => ({
+  email,
+  date: db.users[email].date || "Unknown"
+}));
+
+document.getElementById("count").textContent = users.length;
+let rows = users.map((u,i) => 
+  `<tr class="border-b border-green-700"><td class="p-4">${i+1}</td><td>${u.email}</td><td>${u.date}</td></tr>`
+).join("");
+document.getElementById("list").innerHTML = rows || "<tr><td colspan='3' class='text-center py-10 text-red-500'>No users</td></tr>";
+</script>
+</body>
+</html>

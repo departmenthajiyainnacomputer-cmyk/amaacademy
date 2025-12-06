@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AMA Trading Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center">
+
+<div class="bg-gray-900 p-12 rounded-2xl border-4 border-green-500 w-96 text-center">
+  <h1 class="text-5xl font-bold mb-10">AMA TRADING</h1>
+
+  <input id="email" placeholder="Email" class="w-full p-4 mb-4 bg-black border border-green-500 rounded text-lg"><br>
+  <input id="pass" type="password" placeholder="Password" class="w-full p-4 mb-8 bg-black border border-green-500 rounded text-lg"><br>
+
+  <button onclick="register()" class="w-full py-4 bg-green-600 text-black font-bold text-xl rounded mb-3 hover:bg-green-500">
+    REGISTER
+  </button>
+  <button onclick="login()" class="w-full py-4 bg-cyan-600 text-black font-bold text-xl rounded hover:bg-cyan-500">
+    LOGIN
+  </button>
+
+  <p class="mt-6 text-sm text-gray-400">Admin: admin@amatradingacademy.com / Ammar2025!</p>
+</div>
+
+<script>
+// Automatically load or create the database.json file
+if (!localStorage.getItem("dbLoaded")) {
+  fetch('database.json')
+    .then(response => {
+      if (!response.ok) throw new Error("File not found");
+      return response.json();
+    })
+    .then(data => {
+      localStorage.setItem("db", JSON.stringify(data));
+      localStorage.setItem("dbLoaded", "true");
+      console.log("Database loaded from database.json");
+    })
+    .catch(err => {
+      console.warn("database.json not found or invalid → creating default database");
+      const defaultDB = {
+        users: {
+          "admin@amatradingacademy.com": {
+            pass: "Ammar2025!",
+            admin: true,
+            date: new Date().toLocaleString()
+          }
+        }
+      };
+      localStorage.setItem("db", JSON.stringify(defaultDB));
+      localStorage.setItem("dbLoaded", "true");
+      console.log("Default admin created");
+    });
+}
+  localStorage.setItem("dbLoaded", "true");
+function getDB() {
+  return JSON.parse(localStorage.getItem("db") || '{"users":{}}');
+}
+
+function saveDB(db) {
+  localStorage.setItem("db", JSON.stringify(db));
+}
+
+function register() {
+  let email = document.getElementById("email").value.trim();
+  let pass = document.getElementById("pass").value;
+  if (!email || !pass) return alert("Fill both");
+
+  let db = getDB();
+  if (db.users[email]) return alert("Email already registered");
+
+  db.users[email] = { pass, admin: false, date: new Date().toLocaleString() };
+  saveDB(db);
+
+  alert("Registered successfully!");
+  login();
+}
+
+function login() {
+  let email = document.getElementById("email").value.trim();
+  let pass = document.getElementById("pass").value;
+
+  let db = getDB();
+  if (!db.users[email] || db.users[email].pass !== pass) {
+    return alert("Wrong email or password");
+  }
+
+  localStorage.setItem("loggedInUser", email);
+  if (db.users[email].admin) {
+    window.location.href = "admin.html";
+  } else {
+    window.location.href = "dashboard.html";
+  }
+}
+</script>
+</body>
+</html>

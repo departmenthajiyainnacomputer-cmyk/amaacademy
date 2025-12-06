@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gradient-to-br from-purple-900 to-black text-white min-h-screen text-center py-20">
+  <h1 class="text-6xl font-bold mb-10">WELCOME TO YOUR DASHBOARD</h1>
+  <p class="text-3xl mb-8">Hello <span id="user" class="text-green-400"></span>!</p>
+  <p class="text-2xl">All 20 courses & live signals are unlocked</p>
+  <button onclick="localStorage.clear(); location.href='index.html'" class="mt-10 px-12 py-6 bg-red-600 rounded-xl text-2xl">
+    LOGOUT
+  </button>
+<script>
+  let user = localStorage.getItem("loggedInUser");
+  if (!user) location.href="index.html";
+  document.getElementById("user").textContent = user;
+</script>
+</body>
+</html>
